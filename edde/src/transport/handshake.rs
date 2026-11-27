@@ -14,7 +14,7 @@ impl Handshake {
         Builder::new(HANDSHAKE_PATTERN.parse()?).generate_keypair()
     }
 
-    pub fn build(
+    pub fn initialize(
         role: Role,
         local_private_key: &[u8; HANDSHAKE_KEY_SIZE],
         remote_public_key: &[u8; HANDSHAKE_KEY_SIZE],
