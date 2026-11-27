@@ -1,5 +1,7 @@
+#![forbid(unsafe_code)]
+
+mod core;
 mod suite;
-mod transport;
 
 pub fn add(left: u64, right: u64) -> u64 {
     left + right

@@ -1,4 +1,4 @@
-use snow::{Builder, Error, HandshakeState, Keypair};
+use snow::{Builder, Error, HandshakeState};
 
 use crate::suite::parameters::{HANDSHAKE_KEY_SIZE, HANDSHAKE_PATTERN, HANDSHAKE_PROLOGUE};
 
@@ -10,10 +10,6 @@ pub enum Role {
 struct Handshake;
 
 impl Handshake {
-    pub fn generate_keypair() -> Result<Keypair, Error> {
-        Builder::new(HANDSHAKE_PATTERN.parse()?).generate_keypair()
-    }
-
     pub fn initialize(
         role: Role,
         local_private_key: &[u8; HANDSHAKE_KEY_SIZE],

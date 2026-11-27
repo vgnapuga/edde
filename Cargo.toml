@@ -1,7 +1,7 @@
 [workspace]
 members = [
     "edde",
-    "edde-spe32-initiator",
+    "edde-esp32-initiator",
     "edde-pc-responder",
 ]
 resolver = "2"
