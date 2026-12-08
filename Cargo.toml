@@ -1,14 +1,12 @@
 [workspace]
 members = [
     "edde",
-    "edde-esp32-initiator",
-    "edde-pc-responder",
 ]
-resolver = "2"
+resolver = "3"
 
 [workspace.package]
 edition = "2024"
 license = "MIT OR Apache-2.0"
-rust-version = "1.95"
+rust-version = "1.86"
 authors = [ "vgnapuga <shavrin_ns@mail.ru>" ]
 repository = "https://github.com/vgnapuga/edde"

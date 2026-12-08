@@ -178,14 +178,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "edde-esp32-initiator"
-version = "0.1.0"
-
-[[package]]
-name = "edde-pc-responder"
-version = "0.1.0"
-
-[[package]]
 name = "fiat-crypto"
 version = "0.2.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
