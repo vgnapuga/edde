@@ -11,3 +11,4 @@ authors.workspace = true
 # aes-gcm = "0.11"
 # hkdf = "0.13"
 snow = "0.10"
+zeroize = { version = "1.9.2", features = [ "derive" ] }
