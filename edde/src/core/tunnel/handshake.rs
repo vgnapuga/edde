@@ -1,7 +1,7 @@
 use snow::{Builder, HandshakeState};
 
 use crate::{
-    error::{Error, HandshakeError, Result, TurnAction},
+    error::{HandshakeError, HandshakeResult, TurnAction},
     suite::parameters::{HANDSHAKE_KEY_SIZE, HANDSHAKE_PATTERN, HANDSHAKE_PROLOGUE},
 };
 
@@ -20,7 +20,7 @@ impl Handshake {
         role: HandshakeRole,
         local_private_key: &[u8; HANDSHAKE_KEY_SIZE],
         remote_public_key: &[u8; HANDSHAKE_KEY_SIZE],
-    ) -> Result<Self> {
+    ) -> HandshakeResult<Self> {
         let builder = Builder::new(HANDSHAKE_PATTERN.parse()?)
             .prologue(HANDSHAKE_PROLOGUE)?
             .local_private_key(local_private_key)?
@@ -42,29 +42,25 @@ impl Handshake {
         self.state.is_handshake_finished()
     }
 
-    pub fn write_message(&mut self, payload: &[u8], out: &mut [u8]) -> Result<usize> {
+    pub fn write_message(&mut self, payload: &[u8], out: &mut [u8]) -> HandshakeResult<usize> {
         if !self.state.is_my_turn() {
-            return Err(Error::Handshake(HandshakeError::NotOurTurn(
-                TurnAction::Write,
-            )));
+            return Err(HandshakeError::NotOurTurn(TurnAction::Write));
         }
 
         Ok(self.state.write_message(payload, out)?)
     }
 
-    pub fn read_message(&mut self, message: &[u8], payload: &mut [u8]) -> Result<usize> {
+    pub fn read_message(&mut self, message: &[u8], payload: &mut [u8]) -> HandshakeResult<usize> {
         if self.state.is_my_turn() {
-            return Err(Error::Handshake(HandshakeError::NotOurTurn(
-                TurnAction::Read,
-            )));
+            return Err(HandshakeError::NotOurTurn(TurnAction::Read));
         }
 
         Ok(self.state.read_message(message, payload)?)
     }
 
-    pub(crate) fn into_transport_state(self) -> Result<snow::TransportState> {
+    pub(crate) fn into_transport_state(self) -> HandshakeResult<snow::TransportState> {
         if !self.state.is_handshake_finished() {
-            return Err(Error::Handshake(HandshakeError::NotFinished));
+            return Err(HandshakeError::NotFinished);
         }
 
         Ok(self.state.into_transport_mode()?)

@@ -1,5 +1,5 @@
 use crate::{
-    error::{Error, Result},
+    error::{KeyError, KeyResult},
     suite::parameters::{HANDSHAKE_KEY_SIZE, HANDSHAKE_PATTERN},
 };
 use snow::Builder;
@@ -14,7 +14,7 @@ pub struct HandshakeKeypair {
 }
 
 impl HandshakeKeypair {
-    pub fn generate() -> Result<Self> {
+    pub fn generate() -> KeyResult<Self> {
         let keypair = Builder::new(HANDSHAKE_PATTERN.parse()?).generate_keypair()?;
 
         let private_key_unchecked = Zeroizing::new(keypair.private);
@@ -23,12 +23,12 @@ impl HandshakeKeypair {
             .public
             .as_slice()
             .try_into()
-            .map_err(|_| Error::InvalidKey)?;
+            .map_err(|_| KeyError::InvalidKey)?;
 
         let private_key = private_key_unchecked
             .as_slice()
             .try_into()
-            .map_err(|_| Error::InvalidKey)?;
+            .map_err(|_| KeyError::InvalidKey)?;
 
         Ok(Self {
             private_key,

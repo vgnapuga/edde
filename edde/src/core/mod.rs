@@ -1,2 +1,2 @@
-pub mod keys;
+mod key;
 mod tunnel;

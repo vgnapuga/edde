@@ -1,5 +1,7 @@
 use std::fmt;
 
+pub type HandshakeResult<T> = std::result::Result<T, HandshakeError>;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TurnAction {
     Write,
