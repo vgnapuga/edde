@@ -49,6 +49,9 @@
 
       packages = forEachSystem (pkgs:
         let
+          # rootCargoToml = builtins.fromTOML (builtins.readFile ./Cargo.toml);
+          eddeCargoToml = builtins.fromTOML (builtins.readFile ./edde/Cargo.toml);
+
           rustPlatform = pkgs.makeRustPlatform {
             cargo = rustToolchain pkgs;
             rustc = rustToolchain pkgs;
@@ -56,15 +59,12 @@
         in {
           default = rustPlatform.buildRustPackage {
             pname = "edde";
-            version = "0.1.0";
+            version = eddeCargoToml.package.edde.varsion;
+
             src = ./.;
             cargoLock.lockFile = ./Cargo.lock;
+
             doCheck = true;
-            installPhase = ''
-              runHook preInstall
-              mkdir -p $out
-              runHook postInstall
-            '';
           };
         });
     };
